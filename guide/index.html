@@ -1,0 +1,1126 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Корейский A0–A2 — Курс с нуля</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@500;700&family=Golos+Text:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#111318);
+--bg2:light-dark(#f8f9fc,#151820);
+--ink:light-dark(#15171c,#eef0f4);
+--mute:light-dark(#5d6370,#a3a9b6);
+--line:light-dark(#e3e6ec,#262a33);
+--cell:light-dark(#f4f6fa,#1a1d24);
+--blue:light-dark(#1f4e9c,#8fb1ee);
+--bluebg:light-dark(#eaf0fa,#17213a);
+--red:light-dark(#c9302c,#ff7a6e);
+--redbg:light-dark(#fbeceb,#2c1716);
+--green:light-dark(#1b6e4a,#6ee7b7);
+--greenbg:light-dark(#e8f5ee,#132a20);
+--amber:light-dark(#9a5b00,#f5b951);
+--amberbg:light-dark(#fff4e0,#2b2110);
+--shadow:0 10px 30px rgba(0,0,0,.08);}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Golos Text",system-ui,sans-serif;overflow-x:clip;padding-bottom:92px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 max(5vw,16px)}
+.ko{font-family:"Noto Serif KR",serif}
+
+/* Hide transcription globally */
+body.hide-tr .tr{display:none !important}
+
+/* Header */
+header.top{border-bottom:1px solid var(--line);padding:clamp(18px,3.6vw,38px) 0 16px;background:var(--bg)}
+.top-row{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;flex-wrap:wrap}
+.header-actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+h1{font-size:clamp(26px,4.4vw,42px);line-height:1.08;margin:0 0 8px;letter-spacing:-.015em}
+.subtitle{color:var(--mute);margin:0;max-width:62ch;font-size:15px}
+.theme-btn{min-height:38px;padding:0 12px;border-radius:10px;border:1px solid var(--line);background:var(--cell);color:var(--ink);font:inherit;font-size:13.5px;font-weight:600;cursor:pointer;white-space:nowrap}
+.theme-btn[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+
+/* Tabs */
+nav.tabs{display:flex;gap:7px;margin-top:18px;flex-wrap:wrap}
+.tab{min-height:40px;padding:0 13px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;font-size:14px;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.tab .cnt{font-size:11.5px;padding:2px 6px;border-radius:99px;background:var(--cell);color:var(--mute)}
+.tab[aria-selected=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.tab[aria-selected=true] .cnt{background:rgba(255,255,255,.18);color:inherit}
+
+/* Toolbar */
+.toolbar{display:flex;flex-wrap:wrap;gap:9px;align-items:center;margin:18px 0 12px}
+input[type=search]{flex:1 1 220px;font:inherit;font-size:15px;padding:10px 14px;border:1px solid var(--line);border-radius:10px;background:var(--cell);color:var(--ink);min-height:42px}
+button.ctrl{font:inherit;font-size:13.5px;font-weight:600;cursor:pointer;min-height:40px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:0 13px;display:inline-flex;align-items:center;gap:6px}
+button.ctrl[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+button.ctrl.podcast{background:var(--bluebg);color:var(--blue);border-color:transparent}
+button.ctrl.good{background:var(--greenbg);color:var(--green);border-color:transparent}
+button.ctrl.warn{background:var(--amberbg);color:var(--amber);border-color:transparent}
+button.ctrl.bad{background:var(--redbg);color:var(--red);border-color:transparent}
+button.ctrl:focus-visible,.tab:focus-visible,.play:focus-visible,input:focus-visible,.pill:focus-visible,.quiz-opt:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+
+/* Pills */
+.pills{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 20px}
+.pill{font:inherit;font-size:12.5px;font-weight:600;padding:6px 11px;border-radius:99px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.pill.active{background:var(--blue);color:#fff;border-color:var(--blue)}
+
+/* Play buttons */
+.play{width:36px;height:36px;min-width:36px;padding:0;display:inline-grid;place-items:center;border:0;background:var(--redbg);color:var(--red);border-radius:50%;cursor:pointer;flex:none;font-size:11.5px;font-weight:700}
+.play.ru{background:var(--bluebg);color:var(--blue)}
+.play.sm{width:32px;height:32px;min-width:32px}
+.play svg{width:14px;height:14px}
+.play.on{background:var(--red);color:#fff}
+.play.ru.on{background:var(--blue);color:#fff}
+
+/* Panels */
+.panel{display:none;padding:22px 0 12px}
+.panel.active{display:block}
+h2{font-size:clamp(20px,2.8vw,28px);line-height:1.18;margin:0 0 6px}
+h3{font-size:17.5px;margin:0 0 6px}
+.section-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;border-bottom:2px solid var(--ink);padding-bottom:8px;margin:26px 0 14px;flex-wrap:wrap}
+.section-head:first-child{margin-top:4px}
+.section-head span{color:var(--mute);font-size:13.5px}
+.section-desc{color:var(--mute);margin:0 0 14px;max-width:68ch;font-size:14.5px}
+
+/* Progress strip */
+.stats-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-bottom:20px}
+.stat-card{border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:var(--bg2)}
+.stat-val{font-size:24px;font-weight:700;line-height:1.1;color:var(--blue)}
+.stat-lbl{font-size:13px;color:var(--mute);margin-top:4px}
+
+/* Start plan cards */
+.day-card{border:1px solid var(--line);border-radius:14px;padding:18px;background:var(--bg);margin-bottom:14px}
+.day-card.done{border-color:var(--green);background:var(--greenbg)}
+.day-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:10px}
+.day-num{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--blue);background:var(--bluebg);padding:3px 9px;border-radius:99px}
+.letter-chips{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.letter-chip{display:inline-flex;align-items:center;gap:6px;padding:6px 10px;border:1px solid var(--line);border-radius:10px;background:var(--cell)}
+.letter-chip .g{font-size:24px;font-weight:700;line-height:1}
+.letter-chip .s{font-size:12.5px;color:var(--red);font-weight:600}
+.syl-chips{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 12px}
+.syl-chip{border:1px solid var(--line);border-radius:8px;padding:6px 10px;background:var(--bg2);text-align:center;min-width:54px}
+.syl-chip .ko{font-size:22px;font-weight:700;line-height:1.2}
+.syl-chip .tr{font-size:12px;color:var(--blue);font-weight:600}
+.mini-words{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:8px;margin-top:8px}
+.mini-word{display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:9px;background:var(--cell);border:1px solid var(--line)}
+.mini-word .ko{font-size:18px;font-weight:700}
+.mini-word .tr{font-size:12.5px;color:var(--blue);font-weight:600}
+.mini-word .ru{font-size:13px;color:var(--mute)}
+
+/* Syllable assembly schema */
+.schema-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin:14px 0 22px}
+.schema-card{border:1px solid var(--line);border-radius:12px;padding:14px;background:var(--bg2);text-align:center}
+.schema-card svg{width:96px;height:96px;display:block;margin:0 auto 8px}
+.schema-card .lbl{font-size:13px;color:var(--mute)}
+.schema-card .ex{font-size:14px;font-weight:600;margin-top:2px}
+
+/* Culture cards */
+.culture-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:12px}
+.culture-card{border:1px solid var(--line);border-radius:12px;padding:16px;background:var(--bg2)}
+.culture-card .ko{color:var(--blue);font-size:15px;font-weight:700}
+.culture-card p{margin:6px 0 0;font-size:14px;color:var(--ink)}
+
+/* Hangul grid */
+.h-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:12px}
+.h-card{border:1px solid var(--line);border-radius:12px;padding:15px;background:var(--bg);display:flex;flex-direction:column;gap:9px}
+.h-top{display:flex;gap:12px;align-items:center}
+.h-glyph{width:66px;height:66px;flex:none;display:grid;place-items:center;font-size:42px;font-weight:700;background:var(--cell);border:1px solid var(--line);border-radius:8px;line-height:1}
+.h-meta{flex:1}
+.h-name{font-size:16px;font-weight:700;display:flex;gap:7px;align-items:baseline;flex-wrap:wrap}
+.h-name .ko{font-weight:500;color:var(--mute);font-size:14.5px}
+.h-sound{color:var(--red);font-weight:700;font-size:14.5px;margin-top:2px}
+.h-actions{display:flex;gap:6px;margin-top:6px;align-items:center}
+.h-rule{font-size:13.5px;color:var(--ink);margin:0}
+.h-stroke{font-size:12.5px;color:var(--mute);background:var(--bg2);border-radius:7px;padding:5px 8px}
+.h-ex{background:var(--cell);border-radius:9px;padding:8px 11px;display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:auto}
+.h-ex .k{font-size:19px;font-weight:700}
+.h-ex .t{font-size:13.5px;color:var(--blue);font-weight:600}
+.h-ex .r{font-size:13.5px;color:var(--mute)}
+
+/* Similar sounds */
+.sim-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,310px),1fr));gap:12px}
+.sim-card{border:1px solid var(--line);border-radius:12px;padding:15px;background:var(--bg)}
+.sim-items{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.sim-item{flex:1 1 85px;border:1px solid var(--line);border-radius:10px;padding:9px;background:var(--cell);text-align:center}
+.sim-item .g{font-size:28px;font-weight:700;line-height:1.1}
+.sim-item .l{font-size:11.5px;color:var(--mute);margin:3px 0}
+.sim-item .ex{font-size:14px;font-weight:600}
+
+/* Batchim / Rules / Grammar */
+.block-intro{display:grid;grid-template-columns:minmax(0,240px) minmax(0,1fr);gap:22px;align-items:center;margin-bottom:24px;padding:18px;border:1px solid var(--line);border-radius:14px;background:var(--bg2)}
+.fig{aspect-ratio:1;max-width:240px;width:100%}
+.fig svg{width:100%;height:100%}
+.rule-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,310px),1fr));gap:12px}
+.rule-card{border:1px solid var(--line);border-radius:12px;padding:15px;background:var(--bg)}
+.rule-card p{margin:6px 0 0;font-size:14px;color:var(--mute)}
+.ex-row{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--line)}
+.ex-row:last-child{border-bottom:0;padding-bottom:0}
+.ex-row .ko{font-size:19px;font-weight:700}
+.ex-row .t{color:var(--blue);font-weight:600;font-size:13.5px}
+.ex-row .r{color:var(--mute);font-size:13.5px;margin-left:auto;text-align:right}
+table.b-table{width:100%;border-collapse:collapse;font-size:14.5px}
+table.b-table th,table.b-table td{padding:9px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}
+table.b-table th{color:var(--mute);font-size:12.5px;font-weight:600}
+table.b-table td.big{font-size:21px;font-weight:700;white-space:nowrap}
+.table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--bg);padding:4px 12px}
+
+/* Word cards */
+.lesson-head{display:flex;justify-content:space-between;align-items:center;gap:10px;border-bottom:2px solid var(--ink);padding:24px 0 10px;flex-wrap:wrap}
+.lesson-head h2{margin:0;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.lesson-head .ko-t{font-size:15px;color:var(--mute);font-weight:500}
+.lvl-badge{font-size:11px;font-weight:700;padding:2px 7px;border-radius:99px;background:var(--bluebg);color:var(--blue)}
+.lvl-badge.a2{background:var(--amberbg);color:var(--amber)}
+.lesson-btns{display:flex;gap:7px;flex-wrap:wrap}
+.w-card{display:grid;grid-template-columns:minmax(0,210px) minmax(0,1fr);gap:12px 22px;padding:16px 0;border-bottom:1px solid var(--line)}
+.w-card.learned{background:linear-gradient(90deg,transparent,var(--greenbg))}
+.syl-row{display:flex;gap:4px;flex-wrap:wrap}
+.syl{width:50px;height:50px;display:grid;place-items:center;font-size:30px;font-weight:700;background:var(--cell);border:1px solid var(--line);border-radius:4px;line-height:1}
+.syl.sp{width:12px;background:transparent;border:0}
+.jamo{margin-top:7px;font-size:12px;color:var(--mute);display:flex;gap:7px;flex-wrap:wrap}
+.jamo b{font-family:"Noto Serif KR",serif;color:var(--ink);font-weight:500}
+.w-head{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.w-tr{font-size:18px;font-weight:600;color:var(--blue)}
+.w-ru{font-size:16.5px;font-weight:500}
+.learn-btn{margin-left:auto;font:inherit;font-size:12px;font-weight:600;padding:4px 9px;border-radius:99px;border:1px solid var(--line);background:var(--bg);color:var(--mute);cursor:pointer}
+.learn-btn.on{background:var(--green);color:#fff;border-color:var(--green)}
+.w-note{margin:5px 0 0;font-size:14px;color:var(--mute);max-width:66ch}
+.w-ex{margin-top:9px;display:flex;gap:9px;align-items:flex-start;background:var(--cell);border-radius:10px;padding:8px 11px}
+.w-ex .k{font-size:17.5px;font-weight:700}
+.w-ex .t{color:var(--blue);font-size:13px;font-weight:600}
+.w-ex .r{color:var(--mute);font-size:13.5px}
+.quiz .w-ru,.quiz .w-ex .r,.quiz .w-note{filter:blur(7px);cursor:pointer;transition:filter .18s;user-select:none}
+.quiz .w-card.open .w-ru,.quiz .w-card.open .w-ex .r,.quiz .w-card.open .w-note{filter:none;user-select:auto}
+.empty{color:var(--mute);padding:26px 0}
+
+/* Dialogues */
+.dlg-card{border:1px solid var(--line);border-radius:14px;padding:18px;background:var(--bg);margin-bottom:14px}
+.dlg-line{display:grid;grid-template-columns:86px minmax(0,1fr);gap:10px;padding:9px 0;border-bottom:1px solid var(--line)}
+.dlg-line:last-child{border-bottom:0;padding-bottom:0}
+.dlg-who{font-size:12.5px;font-weight:700;color:var(--blue);padding-top:3px}
+.dlg-ko{font-size:18px;font-weight:700}
+.dlg-tr{font-size:13px;color:var(--blue);font-weight:600}
+.dlg-ru{font-size:14px;color:var(--mute)}
+
+/* Practice / SRS / Quizzes */
+.prac-box{border:1px solid var(--line);border-radius:16px;padding:24px;background:var(--bg2);max-width:620px;margin:16px auto;text-align:center}
+.prac-big{font-size:clamp(34px,7vw,56px);font-weight:700;line-height:1.15;margin:14px 0 8px}
+.prac-meta{color:var(--mute);font-size:14px;margin-bottom:14px}
+.prac-answer{border-top:1px solid var(--line);padding-top:14px;margin-top:14px}
+.prac-btns{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:16px}
+.quiz-opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-top:16px}
+.quiz-opt{font:inherit;font-size:15px;font-weight:600;padding:13px 14px;border-radius:11px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;text-align:center}
+.quiz-opt.correct{background:var(--greenbg);border-color:var(--green);color:var(--green)}
+.quiz-opt.wrong{background:var(--redbg);border-color:var(--red);color:var(--red)}
+.note-banner{border:1px solid var(--line);border-left:4px solid var(--amber);background:var(--amberbg);padding:11px 14px;border-radius:10px;font-size:13.5px;margin:12px 0 18px}
+
+/* Mini player bar */
+.player-bar{position:fixed;left:0;right:0;bottom:0;background:var(--bg);border-top:1px solid var(--line);box-shadow:var(--shadow);padding:10px max(5vw,16px);display:none;z-index:50}
+.player-bar.show{display:block}
+.player-inner{max-width:1080px;margin:0 auto;display:flex;align-items:center;gap:12px;justify-content:space-between;flex-wrap:wrap}
+.player-info{display:flex;align-items:center;gap:10px;min-width:0;flex:1}
+.player-info .ko{font-size:18px;font-weight:700;white-space:nowrap}
+.player-info .meta{font-size:13px;color:var(--mute);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.player-ctrl{display:flex;gap:8px;align-items:center}
+
+footer{padding:24px 0 18px;color:var(--mute);font-size:13px;border-top:1px solid var(--line);margin-top:30px}
+
+@media(max-width:660px){
+  .w-card,.block-intro,.dlg-line{grid-template-columns:minmax(0,1fr)}
+  .syl{width:44px;height:44px;font-size:26px}
+  .h-glyph{width:58px;height:58px;font-size:36px}
+  .learn-btn{margin-left:0}
+  .tab{padding:0 10px;font-size:13px}
+}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <div class="top-row">
+    <div>
+      <h1>Корейский с нуля <span class="ko" style="color:var(--blue);font-weight:500;font-size:.78em">한글</span></h1>
+      <p class="subtitle" id="headerSubtitle">Интерактивный курс A0–A2: план по дням, хангыль с порядком черт, правила чтения, грамматика, диалоги, повторение и словарь с двуязычной озвучкой ElevenLabs.</p>
+    </div>
+    <div class="header-actions">
+      <button class="theme-btn" id="trToggleBtn" aria-pressed="false" title="Скрыть или показать русскую транскрипцию">Скрыть транскрипцию</button>
+      <button class="theme-btn" id="themeBtn" aria-label="Сменить тему">◐ Тема</button>
+    </div>
+  </div>
+  <nav class="tabs" role="tablist">
+    <button class="tab" role="tab" data-tab="start" aria-selected="true">Начни здесь <span class="cnt" id="cnt-start">7 дн.</span></button>
+    <button class="tab" role="tab" data-tab="hangul" aria-selected="false">Хангыль <span class="cnt" id="cnt-hangul">40</span></button>
+    <button class="tab" role="tab" data-tab="batchim" aria-selected="false">Патчим и правила <span class="cnt" id="cnt-batchim">—</span></button>
+    <button class="tab" role="tab" data-tab="grammar" aria-selected="false">Грамматика <span class="cnt" id="cnt-grammar">—</span></button>
+    <button class="tab" role="tab" data-tab="vocab" aria-selected="false">Словарь <span class="cnt" id="cnt-vocab">—</span></button>
+    <button class="tab" role="tab" data-tab="dialogues" aria-selected="false">Диалоги <span class="cnt" id="cnt-dialogues">4</span></button>
+    <button class="tab" role="tab" data-tab="culture" aria-selected="false">Культура <span class="cnt" id="cnt-culture">34</span></button>
+    <button class="tab" role="tab" data-tab="practice" aria-selected="false">Тренировка</button>
+  </nav>
+</div></header>
+
+<main class="wrap">
+  <section id="tab-start" class="panel active" role="tabpanel"></section>
+  <section id="tab-hangul" class="panel" role="tabpanel"></section>
+  <section id="tab-batchim" class="panel" role="tabpanel"></section>
+  <section id="tab-grammar" class="panel" role="tabpanel"></section>
+
+  <section id="tab-vocab" class="panel" role="tabpanel">
+    <div class="toolbar">
+      <input id="q" type="search" placeholder="Поиск: 밥, кофе, чингу, метро…" aria-label="Поиск по словарю">
+      <button class="ctrl" id="quizBtn" aria-pressed="false">Проверь себя</button>
+      <button class="ctrl podcast" id="allPodcastBtn">🎧 Подкаст (RU→KO)</button>
+      <button class="ctrl" id="allKoBtn">▶ Все KO</button>
+    </div>
+    <div class="pills" id="lessonPills"></div>
+    <div id="vocabList"></div>
+  </section>
+
+  <section id="tab-dialogues" class="panel" role="tabpanel"></section>
+  <section id="tab-culture" class="panel" role="tabpanel"></section>
+  <section id="tab-practice" class="panel" role="tabpanel"></section>
+
+  <footer>
+    Озвучка существующих карточек: <b>ElevenLabs (eleven_v4)</b> — корейский голос <b>Hynu</b> и русский голос <b>Elena Pushkina</b>.
+    Для новых карточек, у которых ещё нет MP3, кнопка воспроизведения скрыта. Транскрипция кириллицей приблизительная — используйте кнопку «Скрыть транскрипцию» и сверяйтесь с аудио.
+  </footer>
+</main>
+
+<div class="player-bar" id="playerBar">
+  <div class="player-inner">
+    <div class="player-info">
+      <span class="ko" id="pbKo">—</span>
+      <span class="meta" id="pbMeta">Готово</span>
+    </div>
+    <div class="player-ctrl">
+      <button class="ctrl" id="pbSpeed" title="Скорость">1.0×</button>
+      <button class="ctrl" id="pbStop">■ Стоп</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const PLAY_ICON = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg>';
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const DAY_MS = 86400000;
+const SRS_INTERVALS = [1, 3, 7, 14]; // days
+
+// --- Persistent Progress (localStorage) ---
+const LS_KEY = 'kr_guide_progress_v1';
+function loadProgress() {
+  try {
+    const raw = JSON.parse(localStorage.getItem(LS_KEY) || '{}');
+    return {
+      daysDone: Array.isArray(raw.daysDone) ? raw.daysDone : [],
+      srs: raw.srs && typeof raw.srs === 'object' ? raw.srs : {},
+      hideTr: !!raw.hideTr,
+    };
+  } catch { return { daysDone: [], srs: {}, hideTr: false }; }
+}
+const PROG = loadProgress();
+function saveProgress() {
+  try { localStorage.setItem(LS_KEY, JSON.stringify(PROG)); } catch {}
+}
+function isLearned(id) { return !!PROG.srs[id]; }
+function dueWords(list) {
+  const now = Date.now();
+  return list.filter(w => {
+    const st = PROG.srs[w.id];
+    return !st || st.next <= now;
+  });
+}
+function toggleLearned(id) {
+  if (PROG.srs[id]) delete PROG.srs[id];
+  else PROG.srs[id] = { step: 1, next: Date.now() + SRS_INTERVALS[0] * DAY_MS };
+  saveProgress();
+}
+function rateWord(id, grade) {
+  const prev = PROG.srs[id] || { step: 0, next: 0 };
+  let step;
+  if (grade === 'again') step = 0;
+  else if (grade === 'good') step = Math.min((prev.step || 0) + 1, SRS_INTERVALS.length - 1);
+  else step = Math.min((prev.step || 0) + 2, SRS_INTERVALS.length - 1);
+  const days = grade === 'again' ? 0.01 : SRS_INTERVALS[step];
+  PROG.srs[id] = { step, next: Date.now() + days * DAY_MS };
+  saveProgress();
+}
+
+// --- Audio Engine (with clearTimeout fix!) ---
+const audio = new Audio();
+let queue = [];
+let queueTimer = null;
+let curBtn = null;
+let curSpeed = 1.0;
+const speeds = [0.75, 1.0, 1.25];
+let speedIdx = 1;
+let MISSING_AUDIO = new Set();
+
+function hasAudio(src) { return !!src && !MISSING_AUDIO.has(src); }
+function playBtnHtml(src, ko, meta, cls = 'play sm', label = null) {
+  if (!hasAudio(src)) return '';
+  return `<button class="${cls}" data-src="${esc(src)}" data-ko="${esc(ko)}" data-meta="${esc(meta)}" aria-label="Послушать ${esc(ko)}">${label ?? PLAY_ICON}</button>`;
+}
+
+const pb = document.getElementById('playerBar');
+const pbKo = document.getElementById('pbKo');
+const pbMeta = document.getElementById('pbMeta');
+const pbSpeed = document.getElementById('pbSpeed');
+
+function showBar(ko, meta) {
+  pbKo.textContent = ko || '▶';
+  pbMeta.textContent = meta || '';
+  pb.classList.add('show');
+}
+function hideBar() { pb.classList.remove('show'); }
+function mark(b) {
+  if (curBtn) curBtn.classList.remove('on');
+  curBtn = b;
+  if (b) b.classList.add('on');
+}
+function clearQueueTimer() {
+  if (queueTimer !== null) {
+    clearTimeout(queueTimer);
+    queueTimer = null;
+  }
+}
+function stopAll() {
+  clearQueueTimer();
+  queue = [];
+  audio.pause();
+  mark(null);
+  hideBar();
+}
+function playItem(src, btn, labelKo, labelMeta) {
+  clearQueueTimer();
+  audio.pause();
+  if (!hasAudio(src)) {
+    mark(null);
+    if (queue.length) nextInQueue();
+    else showBar(labelKo, 'Озвучка ещё не добавлена');
+    return;
+  }
+  audio.src = src;
+  audio.playbackRate = curSpeed;
+  mark(btn);
+  showBar(labelKo, labelMeta);
+  const p = audio.play();
+  if (p && p.catch) {
+    p.catch(() => {
+      mark(null);
+      if (queue.length) nextInQueue();
+      else showBar(labelKo, 'Аудиофайл недоступен');
+    });
+  }
+}
+function nextInQueue() {
+  clearQueueTimer();
+  if (!queue.length) { mark(null); hideBar(); return; }
+  const item = queue.shift();
+  queueTimer = setTimeout(() => {
+    queueTimer = null;
+    playItem(item.src, item.btn || null, item.ko, item.meta);
+  }, item.gap ?? 380);
+}
+audio.addEventListener('ended', () => {
+  mark(null);
+  if (queue.length) nextInQueue();
+  else hideBar();
+});
+audio.addEventListener('error', () => {
+  mark(null);
+  if (queue.length) nextInQueue();
+});
+
+pbSpeed.addEventListener('click', () => {
+  speedIdx = (speedIdx + 1) % speeds.length;
+  curSpeed = speeds[speedIdx];
+  audio.playbackRate = curSpeed;
+  pbSpeed.textContent = curSpeed.toFixed(curSpeed === 1 ? 1 : 2).replace(/\.00$/, '.0') + '×';
+});
+document.getElementById('pbStop').addEventListener('click', stopAll);
+
+// Theme
+document.getElementById('themeBtn').addEventListener('click', () => {
+  const r = document.documentElement;
+  const cur = r.getAttribute('data-theme');
+  if (cur === 'dark') r.setAttribute('data-theme', 'light');
+  else if (cur === 'light') r.removeAttribute('data-theme');
+  else r.setAttribute('data-theme', matchMedia('(prefers-color-scheme:dark)').matches ? 'light' : 'dark');
+});
+
+// Hide transcription toggle
+const trToggleBtn = document.getElementById('trToggleBtn');
+function applyHideTr() {
+  document.body.classList.toggle('hide-tr', PROG.hideTr);
+  trToggleBtn.setAttribute('aria-pressed', PROG.hideTr);
+  trToggleBtn.textContent = PROG.hideTr ? 'Показать транскрипцию' : 'Скрыть транскрипцию';
+}
+applyHideTr();
+trToggleBtn.addEventListener('click', () => {
+  PROG.hideTr = !PROG.hideTr;
+  saveProgress();
+  applyHideTr();
+});
+
+// Tabs
+function switchTab(tabId) {
+  document.querySelectorAll('.tab').forEach(x => x.setAttribute('aria-selected', x.dataset.tab === tabId));
+  document.querySelectorAll('.panel').forEach(p => p.classList.toggle('active', p.id === 'tab-' + tabId));
+  if (tabId === 'start') renderStart();
+  if (tabId === 'practice') renderPractice();
+  window.scrollTo({top: 0, behavior: 'smooth'});
+}
+document.querySelectorAll('.tab').forEach(t => {
+  t.addEventListener('click', () => switchTab(t.dataset.tab));
+});
+
+let DATA = null;
+let activeLesson = 'lvl_a1'; // Default to A1 instead of all words!
+
+function sortedLessons() {
+  return [...DATA.lessons].sort((a, b) => (a.order ?? a.num) - (b.order ?? b.num));
+}
+function wordById(id) { return DATA.words.find(w => w.id === id); }
+function letterByCh(ch) { return DATA.hangul.find(h => h.ch === ch); }
+
+function updateHeaderCounts() {
+  const a1 = DATA.words.filter(w => w.level === 'A1').length;
+  const a2 = DATA.words.filter(w => w.level === 'A2').length;
+  const ruleExCount = DATA.batchim_groups.length + DATA.double_batchim.length +
+    DATA.reading_rules.reduce((s, r) => s + r.examples.length, 0);
+  document.getElementById('cnt-hangul').textContent = DATA.hangul.length;
+  document.getElementById('cnt-batchim').textContent = ruleExCount;
+  document.getElementById('cnt-grammar').textContent = DATA.grammar.length;
+  document.getElementById('cnt-vocab').textContent = DATA.words.length;
+  document.getElementById('cnt-dialogues').textContent = DATA.dialogues.length;
+  document.getElementById('cnt-culture').textContent = (DATA.culture_facts || []).length;
+  document.getElementById('headerSubtitle').textContent =
+    `Полный курс A0–A2: 7-дневный старт, ${DATA.hangul.length} букв с порядком черт, ${DATA.reading_rules.length} правил чтения, ${DATA.grammar.length} грамматических тем, ${DATA.dialogues.length} диалога, ${(DATA.culture_facts || []).length} культурных заметки и ${DATA.words.length} слов (A1: ${a1}, A2: ${a2}).`;
+}
+
+// --- TAB 1: START HERE ---
+function renderStart() {
+  const el = document.getElementById('tab-start');
+  const learnedCount = Object.keys(PROG.srs).length;
+  const a1Words = DATA.words.filter(w => w.level === 'A1');
+  const dueCount = dueWords(a1Words).length;
+  const doneDays = PROG.daysDone.length;
+
+  let html = `
+  <div class="stats-grid">
+    <div class="stat-card"><div class="stat-val">${doneDays} / ${DATA.start_plan.length}</div><div class="stat-lbl">дней старта пройдено</div></div>
+    <div class="stat-card"><div class="stat-val">${learnedCount} / ${DATA.words.length}</div><div class="stat-lbl">слов отмечено выученными</div></div>
+    <div class="stat-card"><div class="stat-val">${dueCount}</div><div class="stat-lbl">слов A1 к повторению</div></div>
+  </div>
+  <div class="section-head"><h2>Сборка слога: 4 схемы</h2><span>читайте сверху вниз и слева направо</span></div>
+  <div class="schema-grid">
+    <div class="schema-card">
+      <svg viewBox="0 0 120 120"><rect x="4" y="4" width="112" height="112" rx="8" fill="var(--cell)" stroke="var(--line)"/><text x="36" y="76" text-anchor="middle" font-size="50" font-family="Noto Serif KR,serif" fill="var(--blue)">ㄱ</text><text x="84" y="76" text-anchor="middle" font-size="50" font-family="Noto Serif KR,serif" fill="var(--ink)">ㅏ</text></svg>
+      <div class="lbl">Согласная + вертикальная</div><div class="ex ko">가 <span class="tr">[ка]</span></div>
+    </div>
+    <div class="schema-card">
+      <svg viewBox="0 0 120 120"><rect x="4" y="4" width="112" height="112" rx="8" fill="var(--cell)" stroke="var(--line)"/><text x="60" y="54" text-anchor="middle" font-size="48" font-family="Noto Serif KR,serif" fill="var(--blue)">ㄱ</text><text x="60" y="100" text-anchor="middle" font-size="48" font-family="Noto Serif KR,serif" fill="var(--ink)">ㅗ</text></svg>
+      <div class="lbl">Согласная + горизонтальная</div><div class="ex ko">고 <span class="tr">[ко]</span></div>
+    </div>
+    <div class="schema-card">
+      <svg viewBox="0 0 120 120"><rect x="4" y="4" width="112" height="112" rx="8" fill="var(--cell)" stroke="var(--line)"/><text x="42" y="52" text-anchor="middle" font-size="40" font-family="Noto Serif KR,serif" fill="var(--blue)">ㄱ</text><text x="42" y="96" text-anchor="middle" font-size="40" font-family="Noto Serif KR,serif" fill="var(--ink)">ㅗ</text><text x="84" y="74" text-anchor="middle" font-size="40" font-family="Noto Serif KR,serif" fill="var(--ink)">ㅏ</text></svg>
+      <div class="lbl">Согласная + дифтонг</div><div class="ex ko">과 <span class="tr">[ква]</span></div>
+    </div>
+    <div class="schema-card">
+      <svg viewBox="0 0 120 120"><rect x="4" y="4" width="112" height="112" rx="8" fill="var(--cell)" stroke="var(--line)"/><text x="36" y="56" text-anchor="middle" font-size="42" font-family="Noto Serif KR,serif" fill="var(--blue)">ㄱ</text><text x="84" y="56" text-anchor="middle" font-size="42" font-family="Noto Serif KR,serif" fill="var(--ink)">ㅏ</text><text x="60" y="104" text-anchor="middle" font-size="42" font-family="Noto Serif KR,serif" fill="var(--red)">ㅇ</text></svg>
+      <div class="lbl">+ патчим внизу</div><div class="ex ko">강 <span class="tr">[канъ]</span></div>
+    </div>
+  </div>
+  <div class="section-head"><h2>План на первые 7 дней</h2><span>согласные и гласные вперемешку — читаете с 1-го дня</span></div>`;
+
+  for (const d of DATA.start_plan) {
+    const done = PROG.daysDone.includes(d.day);
+    html += `<article class="day-card ${done ? 'done' : ''}">
+      <div class="day-head">
+        <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+          <span class="day-num">День ${d.day}</span>
+          <h3 style="margin:0">${esc(d.title)}</h3>
+        </div>
+        <button class="ctrl ${done ? 'good' : ''}" data-toggle-day="${d.day}">${done ? '✓ Пройден' : 'Отметить пройденным'}</button>
+      </div>
+      <p class="section-desc" style="margin-bottom:8px">${esc(d.tip)}</p>
+      <div class="letter-chips">`;
+    for (const ch of d.letters) {
+      const l = letterByCh(ch);
+      if (!l) continue;
+      html += `<div class="letter-chip">
+        <span class="g ko">${esc(l.ch)}</span>
+        <span class="s">${esc(l.sound)}</span>
+        ${playBtnHtml(`audio/ko/h_${l.id}.mp3`, l.name, `${l.ex} — ${l.ex_ru}`)}
+      </div>`;
+    }
+    html += `</div><div style="font-size:13px;color:var(--mute);font-weight:600;margin-top:8px">Прочитай сам:</div><div class="syl-chips">`;
+    d.syllables.forEach((sy, i) => {
+      html += `<div class="syl-chip"><div class="ko">${esc(sy)}</div><div class="tr">${esc(d.syllable_tr[i] || '')}</div></div>`;
+    });
+    html += `</div><div style="font-size:13px;color:var(--mute);font-weight:600;margin-top:10px">5 слов дня:</div><div class="mini-words">`;
+    for (const wid of d.word_ids) {
+      const w = wordById(wid);
+      if (!w) continue;
+      html += `<div class="mini-word">
+        ${playBtnHtml(w.audio.ko_word, w.ko, `[${w.tr}] — ${w.ru}`)}
+        <div><div class="ko">${esc(w.ko)} <span class="tr">[${esc(w.tr)}]</span></div><div class="ru">${esc(w.ru)}</div></div>
+      </div>`;
+    }
+    html += `</div></article>`;
+  }
+
+  html += `<div class="section-head"><h2>Культурные заметки</h2><span>из живой жизни в Корее</span></div><div class="culture-grid">`;
+  for (const cf of DATA.culture_facts.slice(0, 6)) {
+    html += `<div class="culture-card"><div class="ko">${esc(cf.ko)}</div><h3>${esc(cf.title)}</h3><p>${esc(cf.text)}</p>${cf.tip ? `<p style="margin-top:8px;font-size:13px;color:var(--blue);font-weight:500">💡 ${esc(cf.tip)}</p>` : ''}</div>`;
+  }
+  html += `</div><div style="margin-top:14px"><button class="ctrl podcast" data-goto-tab="culture">Смотреть все ${DATA.culture_facts.length} культурные заметки →</button></div>`;
+  el.innerHTML = html;
+}
+
+// --- TAB 2: HANGUL ---
+function renderHangul() {
+  const el = document.getElementById('tab-hangul');
+  let html = '';
+  for (const g of DATA.hangul_groups) {
+    const items = DATA.hangul.filter(h => h.g === g.id);
+    html += `<div class="section-head"><h2>${esc(g.title)} <span class="ko" style="font-weight:500">${esc(g.ko_title)}</span></h2><span>${items.length} букв</span></div>`;
+    html += `<p class="section-desc">${esc(g.desc)}</p><div class="h-grid">`;
+    for (const h of items) {
+      html += `<article class="h-card">
+        <div class="h-top">
+          <div class="h-glyph ko">${esc(h.ch)}</div>
+          <div class="h-meta">
+            <div class="h-name">${esc(h.name_ru)} <span class="ko">${esc(h.name)}</span></div>
+            <div class="h-sound">${esc(h.sound)}</div>
+            <div class="h-actions">
+              ${playBtnHtml(`audio/ko/h_${h.id}.mp3`, h.name, `${h.ex} — ${h.ex_ru}`)}
+              ${playBtnHtml(`audio/ru/h_${h.id}.mp3`, h.ch, `${h.name_ru} ${h.sound}`, 'play sm ru', 'RU')}
+            </div>
+          </div>
+        </div>
+        <p class="h-rule">${esc(h.rule)}</p>
+        ${h.stroke ? `<div class="h-stroke">✍ ${esc(h.stroke)}</div>` : ''}
+        <div class="h-ex">
+          <div><span class="k ko">${esc(h.ex)}</span> <span class="t tr">[${esc(h.ex_tr)}]</span><div class="r">${esc(h.ex_ru)} · <span class="ko">${esc(h.ex_j)}</span></div></div>
+        </div>
+      </article>`;
+    }
+    html += '</div>';
+  }
+
+  html += `<div class="section-head"><h2>Похожие звуки на слух</h2><span>сравнивайте пары вживую</span></div><div class="sim-grid">`;
+  for (const s of DATA.similar_sounds) {
+    html += `<div class="sim-card"><h3>${esc(s.title)}</h3><p class="section-desc" style="margin-bottom:6px">${esc(s.tip)}</p><div class="sim-items">`;
+    for (const it of s.items) {
+      html += `<div class="sim-item">
+        <div class="g ko">${esc(it.glyph)}</div>
+        <div class="l">${esc(it.label)}</div>
+        <div class="ex ko">${esc(it.ex)}</div>
+        <div class="l">${esc(it.ru)}</div>
+        <div style="margin-top:5px">${playBtnHtml(it.audio, it.glyph, `${it.ex} — ${it.ru}`)}</div>
+      </div>`;
+    }
+    html += `</div></div>`;
+  }
+  html += `</div>`;
+  el.innerHTML = html;
+}
+
+// --- TAB 3: BATCHIM & RULES ---
+function renderBatchim() {
+  const el = document.getElementById('tab-batchim');
+  let html = `
+  <div class="block-intro">
+    <div class="fig" aria-label="Схема слога 밥"><svg viewBox="0 0 300 300" role="img">
+      <rect x="10" y="10" width="280" height="280" rx="8" fill="var(--cell)" stroke="var(--line)"/>
+      <line x1="150" y1="10" x2="150" y2="290" stroke="var(--line)" stroke-dasharray="4 5"/>
+      <line x1="10" y1="150" x2="290" y2="150" stroke="var(--line)" stroke-dasharray="4 5"/>
+      <text x="82" y="128" text-anchor="middle" font-size="104" font-family="Noto Serif KR,serif" font-weight="700" fill="var(--blue)">ㅂ</text>
+      <text x="218" y="128" text-anchor="middle" font-size="104" font-family="Noto Serif KR,serif" font-weight="700" fill="var(--ink)">ㅏ</text>
+      <text x="150" y="262" text-anchor="middle" font-size="104" font-family="Noto Serif KR,serif" font-weight="700" fill="var(--red)">ㅂ</text>
+      <text x="20" y="34" font-size="14" fill="var(--blue)" font-family="Golos Text,sans-serif">начальная</text>
+      <text x="280" y="34" text-anchor="end" font-size="14" fill="var(--mute)" font-family="Golos Text,sans-serif">гласная</text>
+      <text x="20" y="170" font-size="14" fill="var(--red)" font-family="Golos Text,sans-serif">патчим (받침)</text>
+    </svg></div>
+    <div>
+      <h2>Как устроен слог и патчим</h2>
+      <p class="section-desc" style="margin-bottom:8px">Каждый квадрат — один слог: <b>начальная согласная + гласная (+ патчим)</b>. Если слог начинается с гласной, ставится немая <span class="ko">ㅇ</span>. В конце слога любая согласная «смыкается» без взрыва, поэтому в корейском всего <b>7 конечных звуков</b>.</p>
+      <p class="section-desc" style="margin-bottom:0">Нажмите ▶ на примере, чтобы услышать звучание патчима у носителя.</p>
+    </div>
+  </div>`;
+
+  html += `<div class="section-head"><h2>7 звуков патчима <span class="ko">받침</span></h2><span>все конечные согласные</span></div>`;
+  html += `<div class="table-wrap"><table class="b-table"><thead><tr><th></th><th>Буквы</th><th>Звук</th><th>Пример</th><th>Ещё примеры</th></tr></thead><tbody>`;
+  for (const b of DATA.batchim_groups) {
+    html += `<tr>
+      <td>${playBtnHtml(`audio/ko/b_${b.id}.mp3`, b.ex, `[${b.ex_tr}] — ${b.ex_ru}`)}</td>
+      <td class="big ko">${esc(b.letters)}</td>
+      <td style="color:var(--red);font-weight:700;white-space:nowrap">${esc(b.sound)}</td>
+      <td><span class="ko" style="font-size:19px;font-weight:700">${esc(b.ex)}</span> <span class="tr" style="color:var(--blue);font-weight:600">[${esc(b.ex_tr)}]</span> — ${esc(b.ex_ru)}</td>
+      <td style="color:var(--mute);font-size:13.5px">${esc(b.desc)}<br>${esc(b.extra)}</td>
+    </tr>`;
+  }
+  html += `</tbody></table></div>`;
+
+  html += `<div class="section-head"><h2>11 двойных патчимов <span class="ko">겹받침</span></h2><span>какая буква читается</span></div>`;
+  html += `<p class="section-desc">Перед согласной или в конце слова обычно читается только одна из двух букв. Но перед гласной (немой ㅇ) обе буквы оживают, и вторая перетекает в следующий слог. Исключения (*): в <b>ㄺ</b> перед <b>ㄱ</b> у глаголов и прилагательных читается ㄹ (<span class="ko">읽고</span> [илькко]), а в существительных — [к] (<span class="ko">닭과</span> [такква]); в <b>ㄼ</b> в нескольких словах (например, <span class="ko">밟다</span>) читается ㅂ.</p>`;
+  html += `<div class="table-wrap"><table class="b-table"><thead><tr><th></th><th>Пара</th><th>Остаётся</th><th>В конце слова</th><th>Связывание</th></tr></thead><tbody>`;
+  DATA.double_batchim.forEach((d, idx) => {
+    const id = 'db' + String(idx + 1).padStart(2, '0');
+    html += `<tr>
+      <td>${playBtnHtml(`audio/ko/b_${id}.mp3`, d.ex, `${d.link} — ${d.ex_ru}`)}</td>
+      <td class="big ko">${esc(d.letters)}</td>
+      <td style="font-weight:600">${esc(d.keep)}</td>
+      <td><span class="ko" style="font-size:18px;font-weight:700">${esc(d.ex)}</span> <span class="tr" style="color:var(--blue)">[${esc(d.ex_tr)}]</span> — ${esc(d.ex_ru)}</td>
+      <td class="ko" style="color:var(--mute);font-size:14.5px">${esc(d.link)}</td>
+    </tr>`;
+  });
+  html += `</tbody></table></div>`;
+
+  html += `<div class="section-head"><h2>${DATA.reading_rules.length} главных правил чтения</h2><span>почему пишут так, а читают иначе</span></div><div class="rule-grid">`;
+  for (const r of DATA.reading_rules) {
+    html += `<div class="rule-card"><h3>${esc(r.title)}</h3><p>${esc(r.desc)}</p>`;
+    r.examples.forEach((ex, i) => {
+      html += `<div class="ex-row">
+        ${playBtnHtml(`audio/ko/r_${r.id}_${i+1}.mp3`, ex.ko, `[${ex.tr}] — ${ex.ru}`)}
+        <div><span class="ko">${esc(ex.ko)}</span> <span class="t tr">[${esc(ex.tr)}]</span></div>
+        <div class="r">${esc(ex.ru)}</div>
+      </div>`;
+    });
+    html += `</div>`;
+  }
+  html += `</div>`;
+  el.innerHTML = html;
+}
+
+// --- TAB 4: GRAMMAR ---
+function renderGrammar() {
+  const el = document.getElementById('tab-grammar');
+  let html = '';
+  for (const grp of DATA.grammar_groups) {
+    const items = DATA.grammar.filter(x => x.g === grp.id);
+    if (!items.length) continue;
+    html += `<div class="section-head"><h2>${esc(grp.title)} <span class="ko" style="font-weight:500">${esc(grp.ko_title)}</span></h2><span>${items.length} конструкций</span></div><div class="rule-grid">`;
+    for (const g of items) {
+      html += `<div class="rule-card">
+        <div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap">
+          <h3 class="ko" style="color:var(--blue);font-size:19px;margin:0">${esc(g.pattern)}</h3>
+          <span style="font-size:12.5px;color:var(--mute);font-weight:600">${esc(g.name)}</span>
+        </div>
+        <p>${esc(g.rule)}</p>
+        <div style="margin-top:10px">`;
+      for (const ex of g.examples) {
+        html += `<div class="ex-row">
+          ${playBtnHtml(ex.audio, ex.ko, ex.ru)}
+          <div>
+            <div class="ko" style="font-size:16.5px;font-weight:700">${esc(ex.ko)}</div>
+            <div class="t tr">[${esc(ex.tr)}]</div>
+            <div style="font-size:13px;color:var(--mute)">${esc(ex.ru)}</div>
+          </div>
+        </div>`;
+      }
+      html += `</div></div>`;
+    }
+    html += `</div>`;
+  }
+  el.innerHTML = html;
+}
+
+// --- TAB 5: VOCAB ---
+function renderPills() {
+  const el = document.getElementById('lessonPills');
+  const a1Cnt = DATA.words.filter(w => w.level === 'A1').length;
+  const a2Cnt = DATA.words.filter(w => w.level === 'A2').length;
+  const ordered = sortedLessons();
+  let html = `<button class="pill ${activeLesson === 'lvl_a1' ? 'active' : ''}" data-l="lvl_a1">База A1 (${a1Cnt})</button>`;
+  html += `<button class="pill ${activeLesson === 'lvl_a2' ? 'active' : ''}" data-l="lvl_a2">Уровень A2 (${a2Cnt})</button>`;
+  html += `<button class="pill ${activeLesson === 'all' ? 'active' : ''}" data-l="all">Все ${DATA.lessons.length} тем (${DATA.words.length})</button>`;
+  ordered.forEach((l, i) => {
+    html += `<button class="pill ${activeLesson === l.id ? 'active' : ''}" data-l="${esc(l.id)}">${i+1}. ${esc(l.title)}${l.level === 'A2' ? ' · A2' : ''}</button>`;
+  });
+  el.innerHTML = html;
+}
+
+function lessonMatchesFilter(l, filter) {
+  if (filter === 'all') return true;
+  if (filter === 'lvl_a1') return l.level === 'A1';
+  if (filter === 'lvl_a2') return l.level === 'A2';
+  return l.id === filter;
+}
+
+function sylHtml(ko) {
+  return [...ko].map(ch => ch === ' ' ? '<span class="syl sp"></span>' : `<span class="syl">${esc(ch)}</span>`).join('');
+}
+
+function renderVocab() {
+  const el = document.getElementById('vocabList');
+  const q = document.getElementById('q').value.trim().toLowerCase();
+  const ordered = sortedLessons();
+  let html = '';
+  for (const l of ordered) {
+    if (!lessonMatchesFilter(l, activeLesson)) continue;
+    const items = DATA.words.filter(w => w.l === l.id && (!q ||
+      [w.ko, w.tr, w.ru, w.ex.ko, w.ex.ru, w.note].join(' ').toLowerCase().includes(q)));
+    if (!items.length) continue;
+    const dispIdx = ordered.indexOf(l) + 1;
+    const hasLessonAudio = items.some(w => hasAudio(w.audio.ko_word));
+    html += `<section class="lesson" data-lesson="${esc(l.id)}">
+      <div class="lesson-head">
+        <h2>${dispIdx}. ${esc(l.title)} <span class="ko ko-t">${esc(l.ko_title)}</span> <span class="lvl-badge ${l.level === 'A2' ? 'a2' : ''}">${esc(l.level)}</span></h2>
+        ${hasLessonAudio ? `<div class="lesson-btns">
+          <button class="ctrl podcast" data-play-lesson="${esc(l.id)}" data-mode="podcast">🎧 Подкаст урока</button>
+          <button class="ctrl" data-play-lesson="${esc(l.id)}" data-mode="ko">▶ Слова KO (${items.length})</button>
+        </div>` : `<span style="font-size:12.5px;color:var(--mute)">Озвучка ещё не добавлена</span>`}
+      </div>`;
+    for (const w of items) {
+      const done = isLearned(w.id);
+      html += `<article class="w-card ${done ? 'learned' : ''}" data-id="${esc(w.id)}">
+        <div>
+          <div class="syl-row ko" aria-label="${esc(w.ko)}">${sylHtml(w.ko)}</div>
+          <div class="jamo">${w.j.split(' · ').map(x => `<b>${esc(x)}</b>`).join('')}</div>
+        </div>
+        <div>
+          <div class="w-head">
+            ${playBtnHtml(w.audio.ko_word, w.ko, `[${w.tr}] — ${w.ru}`)}
+            ${playBtnHtml(w.audio.ru_word, w.ko, w.ru, 'play sm ru', 'RU')}
+            <span class="w-tr tr">[${esc(w.tr)}]</span>
+            <span class="w-ru">${esc(w.ru)}</span>
+            <button class="learn-btn ${done ? 'on' : ''}" data-learn="${esc(w.id)}">${done ? '✓ Выучено' : 'Отметить'}</button>
+          </div>
+          <p class="w-note">${esc(w.note)}</p>
+          <div class="w-ex">
+            ${playBtnHtml(w.audio.ko_ex, w.ex.ko, w.ex.ru)}
+            <div>
+              <div class="k ko">${esc(w.ex.ko)}</div>
+              <div class="t tr">[${esc(w.ex.tr)}]</div>
+              <div class="r">${esc(w.ex.ru)}</div>
+            </div>
+          </div>
+        </div>
+      </article>`;
+    }
+    html += `</section>`;
+  }
+  el.innerHTML = html || '<p class="empty">Ничего не нашлось. Попробуйте другое слово на русском, корейском или в кириллической транскрипции.</p>';
+}
+
+function startLessonQueue(lessonId, mode) {
+  stopAll();
+  const q = document.getElementById('q').value.trim().toLowerCase();
+  const words = DATA.words.filter(w => {
+    const lObj = DATA.lessons.find(x => x.id === w.l);
+    const matchL = lessonId === 'all' ? lessonMatchesFilter(lObj, activeLesson) : w.l === lessonId;
+    return matchL && (!q || [w.ko, w.tr, w.ru, w.ex.ko, w.ex.ru].join(' ').toLowerCase().includes(q));
+  });
+  queue = [];
+  for (const w of words) {
+    if (mode === 'podcast') {
+      if (hasAudio(w.audio.ru_word)) queue.push({src: w.audio.ru_word, ko: w.ko, meta: 'RU: ' + w.ru, gap: 320});
+      if (hasAudio(w.audio.ko_word)) queue.push({src: w.audio.ko_word, ko: w.ko, meta: `[${w.tr}] — ${w.ru}`, gap: 280});
+      if (hasAudio(w.audio.ko_ex)) queue.push({src: w.audio.ko_ex, ko: w.ex.ko, meta: w.ex.ru, gap: 550});
+    } else {
+      if (hasAudio(w.audio.ko_word)) queue.push({src: w.audio.ko_word, ko: w.ko, meta: `[${w.tr}] — ${w.ru}`, gap: 450});
+    }
+  }
+  if (!queue.length) { showBar('—', 'Для этой темы пока нет озвучки'); return; }
+  nextInQueue();
+}
+
+// --- TAB 6: DIALOGUES ---
+function renderDialogues() {
+  const el = document.getElementById('tab-dialogues');
+  let html = `<div class="note-banner">Короткие живые диалоги на 6 реплик. Попробуйте сначала прочитать их с включённой кнопкой <b>«Скрыть транскрипцию»</b>!</div>`;
+  for (const d of DATA.dialogues) {
+    html += `<div class="dlg-card">
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px;flex-wrap:wrap">
+        <h2 style="margin:0">${esc(d.title)} <span class="ko" style="color:var(--mute);font-size:.75em;font-weight:500">${esc(d.ko_title)}</span></h2>
+        <span class="lvl-badge">${esc(d.level)}</span>
+      </div>`;
+    for (const ln of d.lines) {
+      html += `<div class="dlg-line">
+        <div class="dlg-who">${esc(ln.who)}</div>
+        <div>
+          <div class="dlg-ko ko">${esc(ln.ko)}</div>
+          <div class="dlg-tr tr">[${esc(ln.tr)}]</div>
+          <div class="dlg-ru">${esc(ln.ru)}</div>
+        </div>
+      </div>`;
+    }
+    html += `</div>`;
+  }
+  el.innerHTML = html;
+}
+
+// --- TAB 6.5: CULTURE ---
+let activeCultureCat = 'all';
+function renderCulture() {
+  const el = document.getElementById('tab-culture');
+  const cats = DATA.culture_categories || [];
+  const facts = DATA.culture_facts || [];
+  let html = `<div class="pills">
+    <button class="pill ${activeCultureCat === 'all' ? 'active' : ''}" data-ccat="all">Все (${facts.length})</button>`;
+  for (const c of cats) {
+    const cnt = facts.filter(f => f.cat === c.id).length;
+    html += `<button class="pill ${activeCultureCat === c.id ? 'active' : ''}" data-ccat="${esc(c.id)}">${esc(c.title)} (${cnt})</button>`;
+  }
+  html += `</div>`;
+  for (const c of cats) {
+    if (activeCultureCat !== 'all' && activeCultureCat !== c.id) continue;
+    const items = facts.filter(f => f.cat === c.id);
+    if (!items.length) continue;
+    html += `<div class="section-head"><h2>${esc(c.title)} <span class="ko" style="font-weight:500">${esc(c.ko_title)}</span></h2><span>${items.length} заметок</span></div><div class="culture-grid">`;
+    for (const cf of items) {
+      html += `<div class="culture-card">
+        <div class="ko">${esc(cf.ko)}</div>
+        <h3>${esc(cf.title)}</h3>
+        <p>${esc(cf.text)}</p>
+        ${cf.tip ? `<p style="margin-top:8px;font-size:13px;color:var(--blue);font-weight:500">💡 ${esc(cf.tip)}</p>` : ''}
+      </div>`;
+    }
+    html += `</div>`;
+  }
+  el.innerHTML = html;
+}
+
+// --- TAB 7: PRACTICE (SRS + Listening Quiz + RU->KO) ---
+let pracMode = 'srs'; // 'srs' | 'listen' | 'ru2ko'
+let pracLevel = 'A1'; // 'A1' | 'A2' | 'ALL'
+let pracState = { card: null, revealed: false, opts: [], answered: false, picked: null, score: 0, total: 0 };
+
+function pracPool() {
+  return DATA.words.filter(w => pracLevel === 'ALL' || w.level === pracLevel);
+}
+function pickNextPractice() {
+  let pool = pracPool();
+  if (pracMode === 'listen') pool = pool.filter(w => hasAudio(w.audio.ko_word));
+  if (pracMode === 'srs') {
+    const due = dueWords(pool);
+    if (due.length) pool = due;
+  }
+  if (!pool.length) { pracState.card = null; return; }
+  const card = pool[Math.floor(Math.random() * pool.length)];
+  const distractors = [];
+  const allPool = pracPool().filter(w => w.id !== card.id);
+  while (distractors.length < 3 && allPool.length) {
+    const idx = Math.floor(Math.random() * allPool.length);
+    distractors.push(allPool.splice(idx, 1)[0]);
+  }
+  const opts = [card, ...distractors].sort(() => Math.random() - 0.5);
+  pracState = { ...pracState, card, revealed: false, opts, answered: false, picked: null };
+}
+
+function renderPractice() {
+  const el = document.getElementById('tab-practice');
+  if (!pracState.card) pickNextPractice();
+  const pool = pracPool();
+  const dueCnt = dueWords(pool).length;
+  let html = `
+  <div class="toolbar" style="justify-content:center">
+    <button class="ctrl ${pracMode === 'srs' ? '' : ''}" aria-pressed="${pracMode === 'srs'}" data-pmode="srs">🗂 Карточки (1/3/7/14 дн.)</button>
+    <button class="ctrl" aria-pressed="${pracMode === 'listen'}" data-pmode="listen">🎧 Услышал → выбери</button>
+    <button class="ctrl" aria-pressed="${pracMode === 'ru2ko'}" data-pmode="ru2ko">RU → KO</button>
+  </div>
+  <div class="pills" style="justify-content:center">
+    <button class="pill ${pracLevel === 'A1' ? 'active' : ''}" data-plvl="A1">A1</button>
+    <button class="pill ${pracLevel === 'A2' ? 'active' : ''}" data-plvl="A2">A2</button>
+    <button class="pill ${pracLevel === 'ALL' ? 'active' : ''}" data-plvl="ALL">Все</button>
+  </div>`;
+
+  const c = pracState.card;
+  if (!c) { el.innerHTML = html + '<p class="empty">Нет слов для этого режима.</p>'; return; }
+
+  html += `<div class="prac-box">
+    <div class="prac-meta">К повторению (${esc(pracLevel)}): <b>${dueCnt}</b>${pracMode !== 'srs' ? ` · Счёт: <b>${pracState.score}/${pracState.total}</b>` : ''}</div>`;
+
+  if (pracMode === 'srs') {
+    html += `<div class="prac-big ko">${esc(c.ko)}</div>
+      <div class="tr" style="color:var(--blue);font-weight:600;margin-bottom:8px">[${esc(c.tr)}]</div>
+      <div>${playBtnHtml(c.audio.ko_word, c.ko, `[${c.tr}] — ${c.ru}`)}</div>`;
+    if (!pracState.revealed) {
+      html += `<div class="prac-btns"><button class="ctrl podcast" data-paction="reveal">Показать перевод</button></div>`;
+    } else {
+      html += `<div class="prac-answer">
+        <div style="font-size:20px;font-weight:700">${esc(c.ru)}</div>
+        <div style="font-size:13.5px;color:var(--mute);margin-top:6px">${esc(c.note)}</div>
+        <div class="ko" style="margin-top:10px;font-size:17px">${esc(c.ex.ko)}</div>
+        <div class="tr" style="color:var(--blue);font-size:13px">${esc(c.ex.tr)}</div>
+        <div style="color:var(--mute);font-size:13.5px">${esc(c.ex.ru)}</div>
+        <div class="prac-btns">
+          <button class="ctrl bad" data-prate="again">Ещё раз</button>
+          <button class="ctrl warn" data-prate="good">Помню (+${SRS_INTERVALS[Math.min(((PROG.srs[c.id]?.step)||0)+1, 3)]} дн.)</button>
+          <button class="ctrl good" data-prate="easy">Легко (+${SRS_INTERVALS[Math.min(((PROG.srs[c.id]?.step)||0)+2, 3)]} дн.)</button>
+        </div>
+      </div>`;
+    }
+  } else if (pracMode === 'listen') {
+    html += `<p class="section-desc" style="margin:6px auto">Нажмите кнопку и выберите перевод услышанного слова.</p>
+      <div style="margin:14px 0">${playBtnHtml(c.audio.ko_word, 'Слушать', 'Выберите правильный перевод', 'play', PLAY_ICON)}</div>
+      ${pracState.answered ? `<div class="prac-big ko" style="font-size:30px">${esc(c.ko)} <span class="tr" style="font-size:18px;color:var(--blue)">[${esc(c.tr)}]</span></div>` : ''}
+      <div class="quiz-opts">`;
+    for (const o of pracState.opts) {
+      let cls = 'quiz-opt';
+      if (pracState.answered) {
+        if (o.id === c.id) cls += ' correct';
+        else if (o.id === pracState.picked) cls += ' wrong';
+      }
+      html += `<button class="${cls}" data-ppick="${esc(o.id)}" ${pracState.answered ? 'disabled' : ''}>${esc(o.ru)}</button>`;
+    }
+    html += `</div>`;
+    if (pracState.answered) {
+      html += `<div class="prac-btns"><button class="ctrl podcast" data-paction="next">Следующее слово →</button></div>`;
+    }
+  } else {
+    html += `<div class="prac-big" style="font-size:clamp(26px,5vw,38px)">${esc(c.ru)}</div>
+      <div class="prac-meta">${esc(c.note)}</div>
+      <div class="quiz-opts">`;
+    for (const o of pracState.opts) {
+      let cls = 'quiz-opt ko';
+      if (pracState.answered) {
+        if (o.id === c.id) cls += ' correct';
+        else if (o.id === pracState.picked) cls += ' wrong';
+      }
+      html += `<button class="${cls}" data-ppick="${esc(o.id)}" ${pracState.answered ? 'disabled' : ''}>${esc(o.ko)}${pracState.answered ? `<div class="tr" style="font-size:12px;color:var(--blue);font-family:Golos Text,sans-serif">[${esc(o.tr)}]</div>` : ''}</button>`;
+    }
+    html += `</div>`;
+    if (pracState.answered) {
+      html += `<div class="prac-btns">
+        ${playBtnHtml(c.audio.ko_word, c.ko, `[${c.tr}] — ${c.ru}`)}
+        <button class="ctrl podcast" data-paction="next">Следующее слово →</button>
+      </div>`;
+    }
+  }
+  html += `</div>`;
+  el.innerHTML = html;
+}
+
+// --- Global Click Delegation ---
+document.addEventListener('click', e => {
+  const pbBtn = e.target.closest('.play[data-src]');
+  if (pbBtn) {
+    clearQueueTimer();
+    queue = [];
+    playItem(pbBtn.dataset.src, pbBtn, pbBtn.dataset.ko, pbBtn.dataset.meta);
+    return;
+  }
+  const lessonPlay = e.target.closest('[data-play-lesson]');
+  if (lessonPlay) {
+    startLessonQueue(lessonPlay.dataset.playLesson, lessonPlay.dataset.mode);
+    return;
+  }
+  const pill = e.target.closest('.pill[data-l]');
+  if (pill) {
+    activeLesson = pill.dataset.l;
+    renderPills();
+    renderVocab();
+    return;
+  }
+  const ccat = e.target.closest('.pill[data-ccat]');
+  if (ccat) {
+    activeCultureCat = ccat.dataset.ccat;
+    renderCulture();
+    return;
+  }
+  const gotoTab = e.target.closest('[data-goto-tab]');
+  if (gotoTab) {
+    switchTab(gotoTab.dataset.gotoTab);
+    return;
+  }
+  const dayBtn = e.target.closest('[data-toggle-day]');
+  if (dayBtn) {
+    const day = Number(dayBtn.dataset.toggleDay);
+    const idx = PROG.daysDone.indexOf(day);
+    if (idx >= 0) PROG.daysDone.splice(idx, 1);
+    else PROG.daysDone.push(day);
+    saveProgress();
+    renderStart();
+    return;
+  }
+  const learnBtn = e.target.closest('[data-learn]');
+  if (learnBtn) {
+    toggleLearned(learnBtn.dataset.learn);
+    renderVocab();
+    return;
+  }
+  const pmode = e.target.closest('[data-pmode]');
+  if (pmode) {
+    pracMode = pmode.dataset.pmode;
+    pracState.score = 0; pracState.total = 0;
+    pickNextPractice();
+    renderPractice();
+    if (pracMode === 'listen' && pracState.card && hasAudio(pracState.card.audio.ko_word)) {
+      playItem(pracState.card.audio.ko_word, null, 'Слушать', 'Выберите перевод');
+    }
+    return;
+  }
+  const plvl = e.target.closest('[data-plvl]');
+  if (plvl) {
+    pracLevel = plvl.dataset.plvl;
+    pickNextPractice();
+    renderPractice();
+    return;
+  }
+  const paction = e.target.closest('[data-paction]');
+  if (paction) {
+    if (paction.dataset.paction === 'reveal') pracState.revealed = true;
+    else {
+      pickNextPractice();
+      if (pracMode === 'listen' && pracState.card && hasAudio(pracState.card.audio.ko_word)) {
+        playItem(pracState.card.audio.ko_word, null, 'Слушать', 'Выберите перевод');
+      }
+    }
+    renderPractice();
+    return;
+  }
+  const prate = e.target.closest('[data-prate]');
+  if (prate && pracState.card) {
+    rateWord(pracState.card.id, prate.dataset.prate);
+    pickNextPractice();
+    renderPractice();
+    return;
+  }
+  const ppick = e.target.closest('[data-ppick]');
+  if (ppick && pracState.card && !pracState.answered) {
+    pracState.answered = true;
+    pracState.picked = ppick.dataset.ppick;
+    pracState.total += 1;
+    if (pracState.picked === pracState.card.id) pracState.score += 1;
+    renderPractice();
+    return;
+  }
+  const card = e.target.closest('.w-card');
+  if (card && document.body.classList.contains('quiz')) {
+    card.classList.toggle('open');
+  }
+});
+
+document.getElementById('q').addEventListener('input', renderVocab);
+document.getElementById('quizBtn').addEventListener('click', e => {
+  const on = document.body.classList.toggle('quiz');
+  e.currentTarget.setAttribute('aria-pressed', on);
+  document.querySelectorAll('.w-card.open').forEach(c => c.classList.remove('open'));
+});
+document.getElementById('allPodcastBtn').addEventListener('click', () => startLessonQueue('all', 'podcast'));
+document.getElementById('allKoBtn').addEventListener('click', () => startLessonQueue('all', 'ko'));
+
+fetch('data.json')
+  .then(r => r.json())
+  .then(d => {
+    DATA = d;
+    MISSING_AUDIO = new Set(d.missing_audio || []);
+    updateHeaderCounts();
+    renderStart();
+    renderHangul();
+    renderBatchim();
+    renderGrammar();
+    renderPills();
+    renderVocab();
+    renderDialogues();
+    renderCulture();
+    renderPractice();
+  })
+  .catch(() => {
+    document.getElementById('tab-start').innerHTML = '<p class="empty">Не удалось загрузить <code>data.json</code>. Откройте страницу через локальный сервер (например, <code>python3 -m http.server</code> в папке <code>guide</code>).</p>';
+  });
+</script>
+</body>
+</html>

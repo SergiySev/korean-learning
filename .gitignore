@@ -1,0 +1,7 @@
+.DS_Store
+.remember/
+guide_backup_*/
+sources/
+guide/audio/raw/
+guide/scripts/__pycache__/
+*.pyc
