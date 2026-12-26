@@ -193,6 +193,17 @@ table.b-table td.big{font-size:21px;font-weight:700;white-space:nowrap}
 .quiz .w-card.open .w-ru,.quiz .w-card.open .w-ex .r,.quiz .w-card.open .w-note{filter:none;user-select:auto}
 .empty{color:var(--mute);padding:26px 0}
 
+/* Handwriting */
+.wr-select{flex:1 1 260px;font:inherit;font-size:15px;font-weight:600;padding:0 12px;min-height:42px;border:1px solid var(--line);border-radius:10px;background:var(--cell);color:var(--ink)}
+.wr-select:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.wr-card{padding:18px 0;border-bottom:1px solid var(--line);-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.wr-head{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
+.wr-ko{font-size:30px;font-weight:700;line-height:1.2}
+.wr-tools{margin-left:auto;display:flex;gap:7px}
+.wr-pad{position:relative;display:grid;gap:10px;cursor:crosshair}
+.wr-row{height:76px;border:1px solid var(--line);border-radius:6px;background:linear-gradient(to right,var(--line) 1px,transparent 1px) -1px 0/76px 100% round var(--bg2)}
+.wr-ink{position:absolute;inset:0;width:100%;height:100%;overflow:hidden;fill:none;stroke:var(--ink);stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
+
 /* Dialogues */
 .dlg-card{border:1px solid var(--line);border-radius:14px;padding:18px;background:var(--bg);margin-bottom:14px}
 .dlg-line{display:grid;grid-template-columns:86px minmax(0,1fr);gap:10px;padding:9px 0;border-bottom:1px solid var(--line)}
@@ -252,6 +263,7 @@ footer{padding:24px 0 18px;color:var(--mute);font-size:13px;border-top:1px solid
     <button class="tab" role="tab" data-tab="batchim" aria-selected="false">Патчим и правила <span class="cnt" id="cnt-batchim">—</span></button>
     <button class="tab" role="tab" data-tab="grammar" aria-selected="false">Грамматика <span class="cnt" id="cnt-grammar">—</span></button>
     <button class="tab" role="tab" data-tab="vocab" aria-selected="false">Словарь <span class="cnt" id="cnt-vocab">—</span></button>
+    <button class="tab" role="tab" data-tab="write" aria-selected="false">Письмо</button>
     <button class="tab" role="tab" data-tab="dialogues" aria-selected="false">Диалоги <span class="cnt" id="cnt-dialogues">4</span></button>
     <button class="tab" role="tab" data-tab="culture" aria-selected="false">Культура <span class="cnt" id="cnt-culture">34</span></button>
     <button class="tab" role="tab" data-tab="practice" aria-selected="false">Тренировка</button>
@@ -273,6 +285,12 @@ footer{padding:24px 0 18px;color:var(--mute);font-size:13px;border-top:1px solid
     </div>
     <div class="pills" id="lessonPills"></div>
     <div id="vocabList"></div>
+  </section>
+
+  <section id="tab-write" class="panel" role="tabpanel">
+    <div class="section-head"><h2>Пишем слова от руки</h2><span>карандаш пишет, палец листает страницу</span></div>
+    <div class="toolbar"><select class="wr-select" id="writeLesson" aria-label="Тема для письма"></select></div>
+    <div id="writeList"></div>
   </section>
 
   <section id="tab-dialogues" class="panel" role="tabpanel"></section>
@@ -804,6 +822,95 @@ function renderVocab() {
   el.innerHTML = html || '<p class="empty">Ничего не нашлось. Попробуйте другое слово на русском, корейском или в кириллической транскрипции.</p>';
 }
 
+// --- TAB: HANDWRITING ---
+const writeInk = new Map(); // word id -> SVG path strings; kept until the page is reloaded
+let stroke = null; // the stroke being drawn now
+
+function renderWriteLessons() {
+  document.getElementById('writeLesson').innerHTML = sortedLessons()
+    .map((l, i) => `<option value="${esc(l.id)}">${i + 1}. ${esc(l.title)} · ${esc(l.level)}</option>`).join('');
+}
+function renderWrite() {
+  stroke = null;
+  const lessonId = document.getElementById('writeLesson').value;
+  document.getElementById('writeList').innerHTML = DATA.words.filter(w => w.l === lessonId).map(w => `
+    <article class="wr-card" data-write-id="${esc(w.id)}">
+      <div class="wr-head">
+        <span class="wr-ko ko" lang="ko">${esc(w.ko)}</span>
+        <span class="w-tr tr">[${esc(w.tr)}]</span>
+        <span class="w-ru">${esc(w.ru)}</span>
+        ${playBtnHtml(w.audio.ko_word, w.ko, `[${w.tr}] — ${w.ru}`)}
+        ${playBtnHtml(w.audio.ru_word, w.ko, w.ru, 'play sm ru', 'RU')}
+        <div class="wr-tools">
+          <button class="ctrl" data-write-act="undo" title="Убрать последнюю черту">Отменить</button>
+          <button class="ctrl" data-write-act="clear">Стереть</button>
+        </div>
+      </div>
+      <div class="wr-pad">
+        <div class="wr-row"></div><div class="wr-row"></div><div class="wr-row"></div>
+        <svg class="wr-ink" aria-hidden="true">${(writeInk.get(w.id) || []).map(d => `<path d="${d}"/>`).join('')}</svg>
+      </div>
+    </article>`).join('');
+}
+function setupWrite() {
+  const list = document.getElementById('writeList');
+  document.getElementById('writeLesson').addEventListener('change', renderWrite);
+
+  const addPoint = e => {
+    stroke.d += `L${(e.clientX - stroke.box.left).toFixed(1)} ${(e.clientY - stroke.box.top).toFixed(1)}`;
+  };
+  const endStroke = e => {
+    if (!stroke || e.pointerId !== stroke.pointerId) return;
+    const strokes = writeInk.get(stroke.id) || [];
+    strokes.push(stroke.d);
+    writeInk.set(stroke.id, strokes);
+    stroke = null;
+  };
+  list.addEventListener('pointerdown', e => {
+    const pad = e.target.closest('.wr-pad');
+    // Fingers only scroll, so a palm on the screen leaves no marks.
+    if (!pad || stroke || e.pointerType === 'touch' || e.button !== 0) return;
+    e.preventDefault();
+    pad.setPointerCapture(e.pointerId);
+    const box = pad.getBoundingClientRect();
+    const at = `${(e.clientX - box.left).toFixed(1)} ${(e.clientY - box.top).toFixed(1)}`;
+    const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+    stroke = { id: pad.closest('.wr-card').dataset.writeId, pointerId: e.pointerId, box, path, d: `M${at}L${at}` };
+    path.setAttribute('d', stroke.d);
+    pad.querySelector('.wr-ink').append(path);
+  });
+  list.addEventListener('pointermove', e => {
+    if (!stroke || e.pointerId !== stroke.pointerId) return;
+    const points = e.getCoalescedEvents?.() || [];
+    (points.length ? points : [e]).forEach(addPoint);
+    stroke.path.setAttribute('d', stroke.d);
+  });
+  list.addEventListener('pointerup', endStroke);
+  list.addEventListener('pointercancel', endStroke);
+
+  // iPad Safari scrolls with Apple Pencil too. Stop that for the pencil only.
+  const holdPage = e => {
+    if (!e.target.closest('.wr-pad') || !e.cancelable) return;
+    if (stroke || [...e.changedTouches].some(t => t.touchType === 'stylus')) e.preventDefault();
+  };
+  list.addEventListener('touchstart', holdPage, { passive: false });
+  list.addEventListener('touchmove', holdPage, { passive: false });
+
+  list.addEventListener('click', e => {
+    const btn = e.target.closest('[data-write-act]');
+    if (!btn) return;
+    const card = btn.closest('.wr-card');
+    const ink = card.querySelector('.wr-ink');
+    if (btn.dataset.writeAct === 'clear') {
+      writeInk.delete(card.dataset.writeId);
+      ink.replaceChildren();
+    } else {
+      writeInk.get(card.dataset.writeId)?.pop();
+      ink.lastElementChild?.remove();
+    }
+  });
+}
+
 function startLessonQueue(lessonId, mode) {
   stopAll();
   const q = document.getElementById('q').value.trim().toLowerCase();
@@ -1114,6 +1221,9 @@ fetch('data.json')
     renderGrammar();
     renderPills();
     renderVocab();
+    renderWriteLessons();
+    renderWrite();
+    setupWrite();
     renderDialogues();
     renderCulture();
     renderPractice();
